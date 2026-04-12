@@ -1,0 +1,267 @@
+
+============================================================
+STEP 0: Load the Data
+============================================================
+Population shape: (891221, 85)
+Feature summary shape: (85, 4)
+Feature types:
+type
+ordinal        49
+categorical    21
+numeric         7
+mixed           7
+interval        1
+Name: count, dtype: int64
+
+============================================================
+STEP 1.1.1: Convert Missing Value Codes to NaNs
+============================================================
+NaN count before code replacement: 4896838
+NaN count after code replacement:  8373929
+New NaNs introduced: 3477091
+
+============================================================
+STEP 1.1.2: Assess Missing Data in Each Column
+============================================================
+Top 15 columns by missing proportion:
+TITEL_KZ          0.997576
+AGER_TYP          0.769554
+KK_KUNDENTYP      0.655967
+KBA05_BAUMAX      0.534687
+GEBURTSJAHR       0.440203
+ALTER_HH          0.348137
+KKK               0.177357
+REGIOTYP          0.177357
+W_KEIT_KIND_HH    0.166051
+KBA05_ANTG1       0.149597
+KBA05_GBZ         0.149597
+KBA05_ANTG2       0.149597
+KBA05_ANTG3       0.149597
+KBA05_ANTG4       0.149597
+MOBI_REGIO        0.149597
+
+Columns to drop (>20% missing): ['TITEL_KZ', 'AGER_TYP', 'KK_KUNDENTYP', 'KBA05_BAUMAX', 'GEBURTSJAHR', 'ALTER_HH']
+Number of columns to drop: 6
+
+============================================================
+STEP 1.1.3: Assess Missing Data in Each Row
+============================================================
+Row missing count statistics:
+count    891221.000000
+mean          5.649894
+std          13.234687
+min           0.000000
+25%           0.000000
+50%           0.000000
+75%           3.000000
+max          49.000000
+dtype: float64
+
+Row missing count distribution (selected percentiles):
+  50th percentile: 0
+  75th percentile: 3
+  90th percentile: 34
+  95th percentile: 47
+  99th percentile: 47
+
+Using row missing threshold: 5
+Rows kept (below/equal threshold): 719624
+Rows dropped (above threshold):    171597
+
+============================================================
+STEP 1.2: Select and Re-Encode Features
+============================================================
+Categorical columns (21): ['AGER_TYP', 'ANREDE_KZ', 'CJT_GESAMTTYP', 'FINANZTYP', 'GFK_URLAUBERTYP', 'GREEN_AVANTGARDE', 'LP_FAMILIE_FEIN', 'LP_FAMILIE_GROB', 'LP_STATUS_FEIN', 'LP_STATUS_GROB', 'NATIONALITAET_KZ', 'SHOPPER_TYP', 'SOHO_KZ', 'TITEL_KZ', 'VERS_TYP', 'ZABEOTYP', 'KK_KUNDENTYP', 'GEBAEUDETYP', 'OST_WEST_KZ', 'CAMEO_DEUG_2015', 'CAMEO_DEU_2015']
+Mixed columns (7): ['LP_LEBENSPHASE_FEIN', 'LP_LEBENSPHASE_GROB', 'PRAEGENDE_JUGENDJAHRE', 'WOHNLAGE', 'CAMEO_INTL_2015', 'KBA05_BAUMAX', 'PLZ8_BAUMAX']
+
+Binary numeric (keep): ['ANREDE_KZ', 'GREEN_AVANTGARDE', 'SOHO_KZ', 'VERS_TYP']
+Multi-level (drop):    ['AGER_TYP', 'CJT_GESAMTTYP', 'FINANZTYP', 'GFK_URLAUBERTYP', 'LP_FAMILIE_FEIN', 'LP_FAMILIE_GROB', 'LP_STATUS_FEIN', 'LP_STATUS_GROB', 'NATIONALITAET_KZ', 'SHOPPER_TYP', 'TITEL_KZ', 'ZABEOTYP', 'KK_KUNDENTYP', 'GEBAEUDETYP', 'CAMEO_DEUG_2015', 'CAMEO_DEU_2015']
+Binary non-numeric (re-encode): ['OST_WEST_KZ']
+
+Mixed columns to engineer: ['PRAEGENDE_JUGENDJAHRE', 'CAMEO_INTL_2015']
+Mixed columns to drop:     ['LP_LEBENSPHASE_FEIN', 'LP_LEBENSPHASE_GROB', 'WOHNLAGE', 'KBA05_BAUMAX', 'PLZ8_BAUMAX']
+
+============================================================
+STEP 1.3: Run clean_data() on Population Data
+============================================================
+Cleaned population shape: (747096, 64)
+High-missing rows shape:  (144125, 64)
+Columns (64):
+  ['ALTERSKATEGORIE_GROB', 'ANREDE_KZ', 'FINANZ_MINIMALIST', 'FINANZ_SPARER', 'FINANZ_VORSORGER', 'FINANZ_ANLEGER', 'FINANZ_UNAUFFAELLIGER', 'FINANZ_HAUSBAUER', 'GREEN_AVANTGARDE', 'HEALTH_TYP', 'RETOURTYP_BK_S', 'SEMIO_SOZ', 'SEMIO_FAM', 'SEMIO_REL', 'SEMIO_MAT', 'SEMIO_VERT', 'SEMIO_LUST', 'SEMIO_ERL', 'SEMIO_KULT', 'SEMIO_RAT', 'SEMIO_KRIT', 'SEMIO_DOM', 'SEMIO_KAEM', 'SEMIO_PFLICHT', 'SEMIO_TRADV', 'SOHO_KZ', 'VERS_TYP', 'ANZ_PERSONEN', 'ANZ_TITEL', 'HH_EINKOMMEN_SCORE', 'W_KEIT_KIND_HH', 'WOHNDAUER_2008', 'ANZ_HAUSHALTE_AKTIV', 'ANZ_HH_TITEL', 'KONSUMNAEHE', 'MIN_GEBAEUDEJAHR', 'OST_WEST_KZ', 'KBA05_ANTG1', 'KBA05_ANTG2', 'KBA05_ANTG3', 'KBA05_ANTG4', 'KBA05_GBZ', 'BALLRAUM', 'EWDICHTE', 'INNENSTADT', 'GEBAEUDETYP_RASTER', 'KKK', 'MOBI_REGIO', 'ONLINE_AFFINITAET', 'REGIOTYP', 'KBA13_ANZAHL_PKW', 'PLZ8_ANTG1', 'PLZ8_ANTG2', 'PLZ8_ANTG3', 'PLZ8_ANTG4', 'PLZ8_HHZ', 'PLZ8_GBZ', 'ARBEIT', 'ORTSGR_KLS9', 'RELAT_AB', 'JUGENDJAHRE_DECADE', 'JUGENDJAHRE_MOVEMENT', 'CAMEO_INTL_WEALTH', 'CAMEO_INTL_LIFE_STAGE']
+
+============================================================
+STEP 1.3b: Run clean_data() on Customer Data
+============================================================
+Raw customer shape: (191652, 85)
+Cleaned customer shape: (134649, 64)
+High-missing rows:      (57003, 64)
+Columns match between datasets: True
+
+============================================================
+STEP 2.1: Apply Feature Scaling
+============================================================
+Remaining NaNs after imputation: 0
+Scaled data shape: (747096, 64)
+Scaled data mean (should be ~0): 0.000000
+Scaled data std (should be ~1):  1.000000
+
+============================================================
+STEP 2.2: Perform Dimensionality Reduction (PCA)
+============================================================
+Cumulative explained variance at key component counts:
+    5 components: 0.4911 (49.1%)
+   10 components: 0.6203 (62.0%)
+   15 components: 0.7114 (71.1%)
+   20 components: 0.7829 (78.3%)
+   25 components: 0.8416 (84.2%)
+   30 components: 0.8806 (88.1%)
+   35 components: 0.9131 (91.3%)
+   40 components: 0.9390 (93.9%)
+   50 components: 0.9749 (97.5%)
+   64 components: 1.0000 (100.0%)
+
+Retaining 25 components (84.2% variance)
+PCA-reduced data shape: (747096, 25)
+
+============================================================
+STEP 2.3: Interpret Principal Components
+============================================================
+
+Component 1 (17.11% variance):
+  Top positive weights:
+    MOBI_REGIO                     +0.2427
+    KBA05_ANTG1                    +0.2262
+    PLZ8_ANTG1                     +0.2253
+    FINANZ_MINIMALIST              +0.2192
+    KBA05_GBZ                      +0.2176
+  Top negative weights:
+    PLZ8_ANTG3                     -0.2250
+    PLZ8_ANTG4                     -0.2181
+    CAMEO_INTL_WEALTH              -0.2059
+    HH_EINKOMMEN_SCORE             -0.2030
+    ORTSGR_KLS9                    -0.1954
+
+Component 2 (13.46% variance):
+  Top positive weights:
+    ALTERSKATEGORIE_GROB           +0.2586
+    FINANZ_VORSORGER               +0.2310
+    SEMIO_ERL                      +0.2302
+    SEMIO_LUST                     +0.1805
+    RETOURTYP_BK_S                 +0.1648
+  Top negative weights:
+    SEMIO_REL                      -0.2550
+    JUGENDJAHRE_DECADE             -0.2500
+    FINANZ_SPARER                  -0.2334
+    SEMIO_TRADV                    -0.2305
+    SEMIO_PFLICHT                  -0.2297
+
+Component 3 (9.43% variance):
+  Top positive weights:
+    ANREDE_KZ                      +0.3694
+    SEMIO_KAEM                     +0.3380
+    SEMIO_DOM                      +0.3136
+    SEMIO_KRIT                     +0.2706
+    SEMIO_RAT                      +0.2168
+  Top negative weights:
+    SEMIO_VERT                     -0.3481
+    SEMIO_SOZ                      -0.2655
+    SEMIO_FAM                      -0.2494
+    SEMIO_KULT                     -0.2318
+    FINANZ_MINIMALIST              -0.1568
+
+============================================================
+STEP 3.1: K-Means Elbow Analysis (SKIPPED)
+============================================================
+Using pre-determined cluster count: 10
+
+============================================================
+STEP 3.1b: Fit Final K-Means
+============================================================
+Number of clusters: 10
+Population cluster distribution:
+0    0.076494
+1    0.104719
+2    0.125012
+3    0.109740
+4    0.128412
+5    0.106649
+6    0.088206
+7    0.110618
+8    0.073822
+9    0.076330
+
+============================================================
+STEP 3.2: Apply Pipeline to Customer Data
+============================================================
+Customer data processed: 134649 samples clustered
+
+Customer cluster distribution:
+0    0.343916
+1    0.014816
+2    0.110666
+3    0.010865
+4    0.096926
+5    0.084122
+6    0.009989
+7    0.189055
+8    0.123432
+9    0.016213
+
+============================================================
+STEP 3.3: Compare Customer Data to Demographics Data
+============================================================
+Cluster proportion differences (customer - population):
+0    0.267423
+7    0.078437
+8    0.049610
+2   -0.014347
+5   -0.022527
+4   -0.031486
+9   -0.060118
+6   -0.078217
+1   -0.089903
+3   -0.098874
+
+Most overrepresented cluster:  0 (+0.2674)
+Most underrepresented cluster: 3 (-0.0989)
+
+============================================================
+STEP 3.3b: Interpret Key Clusters
+============================================================
+
+Cluster 0 — OVERREPRESENTED (target audience):
+  Top 10 features by magnitude in original feature space:
+    MIN_GEBAEUDEJAHR               +1992.7249
+    KBA13_ANZAHL_PKW               +687.4587
+    WOHNDAUER_2008                 +8.4716
+    SEMIO_VERT                     +6.2026
+    SEMIO_LUST                     +5.3610
+    SEMIO_SOZ                      +5.3381
+    ORTSGR_KLS9                    +5.3239
+    SEMIO_KULT                     +4.8615
+    SEMIO_FAM                      +4.8295
+    FINANZ_MINIMALIST              +4.8029
+
+Cluster 3 — UNDERREPRESENTED (not target audience):
+  Top 10 features by magnitude in original feature space:
+    MIN_GEBAEUDEJAHR               +1992.3774
+    KBA13_ANZAHL_PKW               +516.3581
+    ANZ_HAUSHALTE_AKTIV            +15.1542
+    WOHNDAUER_2008                 +7.3308
+    ORTSGR_KLS9                    +7.0018
+    SEMIO_PFLICHT                  +6.2324
+    SEMIO_KAEM                     +6.1502
+    SEMIO_DOM                      +6.1320
+    SEMIO_RAT                      +6.1037
+    HH_EINKOMMEN_SCORE             +5.6514
+
+============================================================
+PIPELINE COMPLETE
+============================================================
+Parameters used:
+  --data-directory           data
+  --column-missing-threshold 0.2
+  --row-missing-threshold    5
+  --number-of-components     25
+  --number-of-clusters       10
+  --skip-elbow               (elbow analysis skipped)
